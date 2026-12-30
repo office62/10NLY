@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Organizatorul Miresei</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Organizatorul Miresei este un site de tip landing page pentru un produs digital de planificare a nuntii. Contine sectiuni pentru lista invitati, asezare la mese, buget si furnizori. Un wedding planner digital romanesc cu design elegant, in culori rose gold si ivory.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: full-width hero with centered content sections, elegant wedding aesthetic */
+:root {
+  --bg: #FDFBF9;
+  --bg-alt: #F7F2ED;
+  --fg: #2C2321;
+  --fg-muted: #6B5B54;
+  --accent: #B8860B;
+  --accent-light: #D4A843;
+  --accent-soft: rgba(184,134,11,0.08);
+  --rose: #C9A6A0;
+  --rose-light: #E8D5D1;
+  --rose-dark: #A07870;
+  --white: #FFFFFF;
+  --border: rgba(107,91,84,0.12);
+  --shadow: rgba(44,35,33,0.06);
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1614;
+    --bg-alt: #231E1B;
+    --fg: #F0EAE6;
+    --fg-muted: #A89890;
+    --accent: #D4A843;
+    --accent-light: #E8C46A;
+    --accent-soft: rgba(212,168,67,0.1);
+    --rose: #C9A6A0;
+    --rose-light: #3D2E2B;
+    --rose-dark: #D4B0AA;
+    --white: #2A2320;
+    --border: rgba(168,152,144,0.15);
+    --shadow: rgba(0,0,0,0.2);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1614;
+  --bg-alt: #231E1B;
+  --fg: #F0EAE6;
+  --fg-muted: #A89890;
+  --accent: #D4A843;
+  --accent-light: #E8C46A;
+  --accent-soft: rgba(212,168,67,0.1);
+  --rose: #C9A6A0;
+  --rose-light: #3D2E2B;
+  --rose-dark: #D4B0AA;
+  --white: #2A2320;
+  --border: rgba(168,152,144,0.15);
+  --shadow: rgba(0,0,0,0.2);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--bg);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-light); }
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 24px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: 0.02em;
+}
+.nav-logo-sub {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-top: -2px;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent);
+  color: var(--bg) !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover {
+  background: var(--accent-light);
+  color: var(--bg) !important;
+  transform: translateY(-1px);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--fg);
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    gap: 16px;
+    z-index: 99;
+  }
+  .nav-toggle { display: block; }
+}
+
+/* HERO */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
+  padding-bottom: 80px;
+  background: linear-gradient(170deg, var(--bg) 0%, var(--bg-alt) 50%, var(--rose-light) 100%);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 50px;
+  padding: 6px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 32px;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 300;
+  color: var(--fg);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--fg-muted);
+  max-width: 580px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--fg);
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--accent);
+  display: block;
+}
+.hero-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* DECORATION */
+.hero-deco {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+}
+.hero-deco-1 {
+  top: 10%;
+  left: 5%;
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.hero-deco-2 {
+  bottom: 15%;
+  right: 8%;
+  width: 150px;
+  height: 150px;
+  border: 2px solid var(--rose);
+  border-radius: 50%;
+}
+.hero-deco-3 {
+  top: 20%;
+  right: 15%;
+  width: 80px;
+  height: 80px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* FEATURES MARQUEE */
+.features-bar {
+  background: var(--accent);
+  padding: 18px 0;
+  overflow: hidden;
+}
+.features-bar-inner {
+  display: flex;
+  gap: 48px;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+.features-bar-item {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.features-bar-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* SECTION */
+.section {
+  padding: 80px 0;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  max-width: 560px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 20px auto 0;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 48px;
+  box-shadow: 0 20px 60px var(--shadow);
+  border: 1px solid var(--border);
+}
+.about-card-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+}
+.about-content h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 20px;
+}
+.about-content h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.about-content p {
+  color: var(--fg-muted);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.about-checklist {
+  list-style: none;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.about-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--fg);
+}
+.check-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  background: var(--accent-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.check-icon svg { width: 14px; height: 14px; color: var(--accent); }
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* FEATURES */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.feature-icon svg { width: 28px; height: 28px; color: var(--accent); }
+.feature-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.feature-card p {
+  color: var(--fg-muted);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* PRODUCTS */
+.products-bg {
+  background: var(--bg-alt);
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px var(--shadow);
+}
+.product-card.featured {
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px var(--shadow);
+}
+.product-header {
+  padding: 32px 28px 24px;
+  text-align: center;
+  position: relative;
+}
+.product-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+.product-badge.soon {
+  background: var(--rose);
+}
+.product-emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+.product-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.product-card .price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.product-card .price small {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+.product-features {
+  padding: 0 28px 24px;
+  flex: 1;
+}
+.product-features ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.product-features li {
+  font-size: 13px;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.product-features li svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.product-footer {
+  padding: 0 28px 28px;
+}
+.product-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.product-btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.product-btn-primary:hover {
+  background: var(--accent-light);
+  color: var(--bg);
+}
+.product-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+.product-btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.product-btn-disabled {
+  background: var(--bg-alt);
+  color: var(--fg-muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* HOW IT WORKS */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: var(--border);
+}
+.step {
+  text-align: center;
+  position: relative;
+}
+.step-num {
+  width: 56px;
+  height: 56px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0 auto 20px;
+  position: relative;
+  z-index: 1;
+}
+.step h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.step p {
+  font-size: 14px;
+  color: var(--fg-muted);
+  font-weight: 300;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .steps-grid::before { display: none; }
+}
+
+/* TESTIMONIALS */
+.testimonials-bg { background: var(--bg-alt); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.testimonial-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.testimonial-stars svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  fill: var(--accent);
+}
+.testimonial-text {
+  font-size: 14px;
+  color: var(--fg);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rose-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--rose-dark);
+  font-weight: 500;
+}
+.testimonial-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.testimonial-role {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--white);
+}
+.faq-question {
+  width: 100%;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  text-align: left;
+  transition: color 0.2s;
+  gap: 16px;
+}
+.faq-question:hover { color: var(--accent); }
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  color: var(--accent);
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-question svg {
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px;
+}
+.faq-answer-inner {
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--fg-muted);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  padding: 80px 0;
+  text-align: center;
+}
+.cta-section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--bg);
+  margin-bottom: 16px;
+}
+.cta-section p {
+  color: var(--bg);
+  opacity: 0.85;
+  max-width: 500px;
+  margin: 0 auto 32px;
+  font-weight: 300;
+}
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  color: var(--accent);
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  color: var(--accent);
+}
+
+/* FOOTER */
+.footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding: 60px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.footer-brand p {
+  font-size: 13px;
+  color: var(--fg-muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 300px;
+}
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col a {
+  font-size: 13px;
+  color: var(--fg-muted);
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.footer-social a:hover {
+  background: var(--accent);
+}
+.footer-social svg {
+  width: 16px;
+  height: 16px;
+  color: var(--fg-muted);
+}
+.footer-social a:hover svg { color: var(--bg); }
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* GUARANTEE */
+.guarantee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  margin-top: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.guarantee svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.guarantee p {
+  font-size: 13px;
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+.guarantee strong {
+  color: var(--fg);
+}
+
+/* ANIMATIONS */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; }
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tabular nums for prices */
+.price { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1" fill="none" style="color: var(--accent)"/>
+        <path d="M20 8c-2 4-8 7-8 14a8 8 0 0016 0c0-7-6-10-8-14z" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent)"/>
+        <path d="M17 22a3 3 0 006 0" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--rose)"/>
+      </svg>
+      <div>
+        <span class="nav-logo-text">Organizatorul Miresei</span>
+        <span class="nav-logo-sub">Wedding Masterplan</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#despre">Despre</a></li>
+      <li><a href="#functionalitati">Funcționalități</a></li>
+      <li><a href="#produse">Produse</a></li>
+      <li><a href="#testimoniale">Testimoniale</a></li>
+      <li><a href="#intrebari">Întrebări</a></li>
+      <li><a href="#produse" class="nav-cta">Comandă Acum</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Meniu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-deco hero-deco-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Agenda Digitală Nr. 1 pentru Mirese
+    </div>
+    <h1>Organizează-ți nunta <em>perfectă</em><br>fără stres</h1>
+    <p class="hero-subtitle">Singura agendă digitală completă care te ghidează pas cu pas prin fiecare detaliu al nunții tale. De la lista de invitați până la aranjamentele finale.</p>
+    <div class="hero-actions">
+      <a href="#produse" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descarcă Acum
+      </a>
+      <a href="#functionalitati" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Descoperă Mai Mult
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">12.500+</span>
+        <span class="hero-stat-label">Mirese Fericite</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4.9/5</span>
+        <span class="hero-stat-label">Rating Mediu</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">150+</span>
+        <span class="hero-stat-label">Pagini de Planificare</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="features-bar-inner">
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Lista Invitați</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Așezare la Mese</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Buget & Cheltuieli</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Furnizori</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Timeline Nuntă</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Checklist Complet</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Meniu & Băuturi</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Dress Code</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Lista Invitați</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Așezare la Mese</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Buget & Cheltuieli</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Furnizori</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Timeline Nuntă</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Checklist Complet</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Meniu & Băuturi</span>
+    <span class="features-bar-item"><span class="features-bar-dot"></span>Dress Code</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="despre" class="section">
+  <div class="wrapper">
+    <div class="about-grid fade-in">
+      <div class="about-visual">
+        <div class="about-card">
+          <svg class="about-card-icon" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="4" width="48" height="56" rx="4" stroke="currentColor" stroke-width="2" style="color: var(--accent)"/>
+            <line x1="16" y1="16" x2="48" y2="16" stroke="currentColor" stroke-width="1.5" style="color: var(--rose)"/>
+            <line x1="16" y1="24" x2="40" y2="24" stroke="currentColor" stroke-width="1.5" style="color: var(--border)"/>
+            <line x1="16" y1="32" x2="44" y2="32" stroke="currentColor" stroke-width="1.5" style="color: var(--border)"/>
+            <line x1="16" y1="40" x2="36" y2="40" stroke="currentColor" stroke-width="1.5" style="color: var(--border)"/>
+            <circle cx="44" cy="44" r="12" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent)"/>
+            <path d="M40 44l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent)"/>
+          </svg>
+          <h3 style="font-size:1.3rem; margin-bottom:12px;">Organizatorul Miresei</h3>
+          <p style="font-size:14px; color:var(--fg-muted); font-weight:300;">Agenda digitală completă care transformă haosul organizării nunții într-un proces simplu și plăcut. Structurată de experți cu experiență în organizarea a sute de evenimente.</p>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">De ce noi</div>
+        <h2>Totul într-un <em>singur loc</em></h2>
+        <p>Nu mai pierde timpul cu foi de calcul complicate sau notițe risipite prin diverse aplicații. Organizatorul Miresei reunește toate instrumentele de care ai nevoie într-o singură agendă digitală elegantă și intuitivă.</p>
+        <p>Creat de o echipă cu experiență în organizarea evenimentelor, planificatorul nostru acoperă fiecare aspect al nunții tale.</p>
+        <ul class="about-checklist">
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Nu ai nevoie de cunoștințe tehnice
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Primești fișierul imediat după plată
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Structură creată de experți în organizare
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Funcționează pe orice dispozitiv
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="functionalitati" class="section products-bg">
+  <div class="wrapper">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Funcționalități</div>
+      <h2 class="section-title">Tot ce ai nevoie pentru nunta perfectă</h2>
+      <p class="section-subtitle">Fiecare secțiune a fost gândită pentru a acoperi toate detaliile importante ale organizării nunții.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Lista Invitaților</h3>
+        <p>Gestionează cu ușurință toți invitații, confirmările de participare, restricțiile alimentare și grupurile de prieteni și familie.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h3>Așezare la Mese</h3>
+        <p>Planifică aranjamentele de scaune cu diagrame interactive. Organizează oaspeții pe mese ținând cont de dinamica grupurilor.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>Buget & Cheltuieli</h3>
+        <p>Urmărește fiecare leu cheltuit. Setează bugete pe categorii, monitorizează plățile efectuate și cele rămase de achitat.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Furnizori</h3>
+        <p>Ține evidența tuturor furnizorilor: fotograf, DJ, florărie, salon, loc de desfășurare. Cu contacte, contracte și termene limită.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Timeline Nuntă</h3>
+        <p>Programul complet al zilei nunții, minut cu minut. De la pregătirile dimineții până la ultimul dans.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <h3>Checklist Complet</h3>
+        <p>Lista de verificare cu toate sarcinile, organizate pe luni și săptămâni. Nu vei uita niciun detaliu important.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="wrapper">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Cum Funcționează</div>
+      <h2 class="section-title">Simplu ca 1, 2, 3</h2>
+      <p class="section-subtitle">Începe să îți organizezi nunta în doar câteva minute.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="steps-grid fade-in">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Alege Produsul</h3>
+        <p>Selectează organizatorul potrivit pentru evenimentul tău. Nuntă, botez sau majorat.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Descarcă Instant</h3>
+        <p>Primești fișierul imediat după plată. Funcționează pe telefon, tabletă sau laptop.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Începe Planificarea</h3>
+        <p>Completează secțiunile una câte una și bucură-te de o organizare fără stres.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="produse" class="section products-bg">
+  <div class="wrapper">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Produse</div>
+      <h2 class="section-title">Alege organizatorul tău</h2>
+      <p class="section-subtitle">Agende digitale profesionale pentru fiecare tip de eveniment special din viața ta.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid fade-in">
+      <!-- Organizatorul Miresei -->
+      <div class="product-card featured">
+        <div class="product-header">
+          <span class="product-badge">Bestseller</span>
+          <span class="product-emoji">💍</span>
+          <h3>Organizatorul Miresei</h3>
+          <div class="price">149 <small>RON</small></div>
+        </div>
+        <div class="product-features">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Lista completă invitați</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Așezare la mese</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Buget & cheltuieli detaliate</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Gestiune furnizori</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Timeline zi nuntă</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Checklist complet 12 luni</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 150+ pagini de planificare</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <button class="product-btn product-btn-primary" onclick="handleOrder('Organizatorul Miresei')">Comandă Acum</button>
+        </div>
+      </div>
+
+      <!-- Organizatorul Botezului -->
+      <div class="product-card">
+        <div class="product-header">
+          <span class="product-emoji">👶</span>
+          <h3>Organizatorul Botezului</h3>
+          <div class="price">99 <small>RON</small></div>
+        </div>
+        <div class="product-features">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Lista invitați botez</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Buget eveniment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Gestiune furnizori</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Program zi eveniment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Checklist organizare</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 80+ pagini planificare</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <button class="product-btn product-btn-secondary" onclick="handleOrder('Organizatorul Botezului')">Comandă Acum</button>
+        </div>
+      </div>
+
+      <!-- Organizatorul Cununiei Civile -->
+      <div class="product-card">
+        <div class="product-header">
+          <span class="product-emoji">💒</span>
+          <h3>Organizatorul Cununiei Civile</h3>
+          <div class="price">79 <small>RON</small></div>
+        </div>
+        <div class="product-features">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Planificare ceremonie</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Lista documente necesare</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Buget petrecere</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Gestiune furnizori</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 60+ pagini planificare</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <button class="product-btn product-btn-secondary" onclick="handleOrder('Organizatorul Cununiei Civile')">Comandă Acum</button>
+        </div>
+      </div>
+
+      <!-- Organizatorul Majoratului -->
+      <div class="product-card">
+        <div class="product-header">
+          <span class="product-badge soon">În Curând</span>
+          <span class="product-emoji">🎓</span>
+          <h3>Organizatorul Majoratului</h3>
+          <div class="price" style="opacity:0.5">-- <small>RON</small></div>
+        </div>
+        <div class="product-features">
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Planificare petrecere</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Lista invitați</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Buget & cheltuieli</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Program eveniment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Checklist complet</li>
+          </ul>
+        </div>
+        <div class="product-footer">
+          <button class="product-btn product-btn-disabled" disabled>Disponibil în curând</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="guarantee fade-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <p><strong>Garanție 30 de zile.</strong> Dacă nu ești mulțumită de produs, îți returnăm banii integral. Fără întrebări suplimentare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimoniale" class="section">
+  <div class="wrapper">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Testimoniale</div>
+      <h2 class="section-title">Ce spun miresele noastre</h2>
+      <p class="section-subtitle">Mii de mirese și-au organizat nunta perfectă cu ajutorul nostru.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"A fost cea mai bună investiție pentru nunta noastră. Am avut totul organizat impecabil, de la lista de invitați până la ultimul detaliu. Recomand din suflet!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div>
+            <div class="testimonial-name">Andreea M.</div>
+            <div class="testimonial-role">Mireasă, București - 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Ca persoană care nu se pricepe la tehnologie, am fost surprinsă cât de ușor de folosit este. Totul este explicat clar, pas cu pas. Nunta a ieșit exact cum am visat!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ER</div>
+          <div>
+            <div class="testimonial-name">Elena R.</div>
+            <div class="testimonial-role">Mireasă, Cluj-Napoca - 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Secțiunea de buget m-a ajutat enorm. Am reușit să țin cheltuielile sub control și să nu depășesc bugetul. Plus, așezarea la mese a fost un vis cu acest planner!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MI</div>
+          <div>
+            <div class="testimonial-name">Maria I.</div>
+            <div class="testimonial-role">Mireasă, Timișoara - 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="intrebari" class="section products-bg">
+  <div class="wrapper">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Întrebări Frecvente</div>
+      <h2 class="section-title">Ai întrebări? Avem răspunsuri</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Ce format are organizatorul digital?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Organizatorul este livrat în format PDF interactiv, compatibil cu toate dispozitivele: telefon, tabletă, laptop sau desktop. Poți completa direct în fișier sau îl poți printa.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Cum primesc produsul după plată?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Imediat după finalizarea plății, vei primi un email cu link-ul de descărcare. Procesul este complet automatizat, deci primești fișierul instant, 24/7.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Am nevoie de cunoștințe tehnice?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolut nu! Organizatorul este conceput să fie foarte ușor de folosit. Tot ce trebuie să faci este să deschizi fișierul și să completezi câmpurile. Nu ai nevoie de nicio experiență tehnică.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Pot folosi organizatorul pe telefon?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Da! Organizatorul funcționează perfect pe telefon, tabletă sau computer. Recomandăm aplicații gratuite precum Adobe Acrobat Reader sau GoodNotes pentru o experiență optimă.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Există garanție de returnare a banilor?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Da, oferim o garanție de returnare a banilor de 30 de zile. Dacă produsul nu corespunde așteptărilor tale, îți returnăm banii integral, fără întrebări suplimentare.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Cu cât timp înainte de nuntă ar trebui să încep planificarea?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Ideal, planificarea ar trebui să înceapă cu 12-18 luni înainte de nuntă. Organizatorul nostru include un checklist detaliat pe luni, care te ajută să te organizezi indiferent de timpul rămas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="wrapper" style="padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));">
+    <h2>Începe să îți planifici nunta visurilor tale</h2>
+    <p>Alătură-te celor peste 12.500 de mirese care și-au organizat nunta perfectă cu Organizatorul Miresei.</p>
+    <a href="#produse" class="btn-white">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Descarcă Organizatorul
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Organizatorul Miresei</h3>
+        <p>Agenda digitală completă pentru organizarea nunții perfecte. Creat cu dragoste pentru toate miresele din România.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produse</h4>
+        <ul>
+          <li><a href="#produse">Organizatorul Miresei</a></li>
+          <li><a href="#produse">Organizatorul Botezului</a></li>
+          <li><a href="#produse">Organizatorul Cununiei</a></li>
+          <li><a href="#produse">Organizatorul Majoratului</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informații</h4>
+        <ul>
+          <li><a href="#despre">Despre Noi</a></li>
+          <li><a href="#intrebari">Întrebări Frecvente</a></li>
+          <li><a href="#testimoniale">Testimoniale</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Termeni și Condiții</a></li>
+          <li><a href="#">Politica de Confidențialitate</a></li>
+          <li><a href="#">Politica de Returnare</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2024 Organizatorul Miresei. Toate drepturile rezervate.</div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div id="orderModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--bg); border-radius:var(--radius); max-width:480px; width:100%; padding:40px; position:relative; box-shadow:0 24px 64px var(--shadow);">
+    <button onclick="closeModal()" style="position:absolute; top:16px; right:16px; background:none; border:none; cursor:pointer; color:var(--fg-muted); padding:4px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 style="font-family:var(--font-display); font-size:1.6rem; margin-bottom:8px;" id="modalTitle">Comandă</h3>
+    <p style="font-size:14px; color:var(--fg-muted); margin-bottom:24px;">Completează datele de mai jos pentru a finaliza comanda.</p>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label for="name" style="font-size:12px; font-weight:600; color:var(--fg); display:block; margin-bottom:6px;">Nume complet</label>
+          <input type="text" id="name" required style="width:100%; padding:12px 16px; border:1px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; background:var(--bg); color:var(--fg); outline:none;" placeholder="Maria Popescu">
+        </div>
+        <div>
+          <label for="email" style="font-size:12px; font-weight:600; color:var(--fg); display:block; margin-bottom:6px;">Email</label>
+          <input type="email" id="email" required style="width:100%; padding:12px 16px; border:1px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; background:var(--bg); color:var(--fg); outline:none;" placeholder="maria@email.com">
+        </div>
+        <div>
+          <label for="phone" style="font-size:12px; font-weight:600; color:var(--fg); display:block; margin-bottom:6px;">Telefon</label>
+          <input type="tel" id="phone" style="width:100%; padding:12px 16px; border:1px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:14px; background:var(--bg); color:var(--fg); outline:none;" placeholder="07xx xxx xxx">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:8px;">Finalizează Comanda</button>
+      </div>
+    </form>
+    <div id="orderSuccess" style="display:none; text-align:center; padding:20px 0;">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--accent); margin-bottom:16px;"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:8px;">Mulțumim pentru comandă!</h3>
+      <p style="font-size:14px; color:var(--fg-muted);">Vei primi un email cu link-ul de descărcare în câteva momente.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mobile nav
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// FAQ
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (!wasOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// Fade-in on scroll
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Order modal
+function handleOrder(product) {
+  document.getElementById('modalTitle').textContent = product;
+  document.getElementById('orderForm').style.display = 'block';
+  document.getElementById('orderSuccess').style.display = 'none';
+  const modal = document.getElementById('orderModal');
+  modal.style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('orderModal').style.display = 'none';
+}
+function submitOrder(e) {
+  e.preventDefault();
+  document.getElementById('orderForm').style.display = 'none';
+  document.getElementById('orderSuccess').style.display = 'block';
+}
+document.getElementById('orderModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('orderModal')) closeModal();
+});
+</script>
+
+</body>
+</html>
